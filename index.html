@@ -107,8 +107,55 @@ showHome();
   return SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_')
   && SUPABASE_PUBLISHABLE_KEY.length > 20;
 }
- function showAuth(){shade.style.display='flex';}
- function showBadge(){if(!student)return;badge.textContent='Учень: '+student.last_name+' '+student.first_name+' · '+student.group_name;badge.style.display='block';shade.style.display='none';}
+ 
+function showAuth(){
+  shade.style.display='flex';
+}
+
+function logout(){
+  sessionStorage.removeItem('of3_student_token');
+  sessionStorage.removeItem('of3_student_info');
+
+  student=null;
+
+  badge.style.display='none';
+  badge.textContent='';
+
+  document.getElementById('of3Last').value='';
+  document.getElementById('of3First').value='';
+  document.getElementById('of3Group').value='';
+
+  showAuth();
+}
+
+function showBadge(){
+  if(!student)return;
+
+  badge.textContent='';
+
+  const info=document.createElement('span');
+  info.textContent='Учень: '+student.last_name+' '+student.first_name+' · '+student.group_name;
+
+  const btn=document.createElement('button');
+  btn.type='button';
+  btn.textContent='Вийти з акаунта';
+  btn.style.marginLeft='15px';
+  btn.style.padding='8px 16px';
+  btn.style.borderRadius='8px';
+  btn.style.cursor='pointer';
+  btn.style.background='#551629';
+  btn.style.color='#ffffff';
+  btn.style.border='none';
+
+  btn.addEventListener('click',logout);
+
+  badge.appendChild(info);
+  badge.appendChild(btn);
+
+  badge.style.display='block';
+  shade.style.display='none';
+}
+'+student.group_name;badge.style.display='block';shade.style.display='none';}
  async function login(){if(busy)return;const last=document.getElementById('of3Last').value.trim(),first=document.getElementById('of3First').value.trim(),group=document.getElementById('of3Group').value.trim(),err=document.getElementById('of3AuthError'),btn=document.getElementById('of3LoginBtn');err.textContent='';if(!last||!first||!group){err.textContent='Заповни прізвище, ім’я та групу.';return}if(!authReady()){err.textContent='Спочатку встав Publishable key у налаштування файлу зошита.';return}busy=true;btn.disabled=true;btn.textContent='Перевіряємо…';try{const r=await fetch(SUPABASE_URL+'/functions/v1/student-login',{method:'POST',headers,body:JSON.stringify({first_name:first,last_name:last,group_name:group})});const d=await r.json();if(!r.ok||!d.token)throw new Error(d.error||d.message||'Не вдалося увійти. Перевір дані та назву групи.');sessionStorage.setItem('of3_student_token',d.token);sessionStorage.setItem('of3_student_info',JSON.stringify({first_name:first,last_name:last,group_name:group,student_id:d.student_id}));student={first_name:first,last_name:last,group_name:group};showBadge();}catch(e){err.textContent=e.message||'Помилка з’єднання із сервером.';}finally{busy=false;btn.disabled=false;btn.textContent='Увійти до зошита';}}
  document.getElementById('of3LoginBtn').addEventListener('click',login);
  ['of3Last','of3First','of3Group'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')login()}));
