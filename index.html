@@ -103,7 +103,10 @@ showHome();
  const shade=document.getElementById('of3AuthShade'), badge=document.getElementById('of3StudentBadge');
  let student=null, busy=false;
  const headers={'apikey':SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json'};
- function authReady(){return SUPABASE_PUBLISHABLE_KEY!=='sb_publishable_3zF08hAM9ntR_IjJEZjDDA_nihBynIj'&&SUPABASE_PUBLISHABLE_KEY.length>20}
+ function authReady(){
+  return SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_')
+  && SUPABASE_PUBLISHABLE_KEY.length > 20;
+}
  function showAuth(){shade.style.display='flex';}
  function showBadge(){if(!student)return;badge.textContent='Учень: '+student.last_name+' '+student.first_name+' · '+student.group_name;badge.style.display='block';shade.style.display='none';}
  async function login(){if(busy)return;const last=document.getElementById('of3Last').value.trim(),first=document.getElementById('of3First').value.trim(),group=document.getElementById('of3Group').value.trim(),err=document.getElementById('of3AuthError'),btn=document.getElementById('of3LoginBtn');err.textContent='';if(!last||!first||!group){err.textContent='Заповни прізвище, ім’я та групу.';return}if(!authReady()){err.textContent='Спочатку встав Publishable key у налаштування файлу зошита.';return}busy=true;btn.disabled=true;btn.textContent='Перевіряємо…';try{const r=await fetch(SUPABASE_URL+'/functions/v1/student-login',{method:'POST',headers,body:JSON.stringify({first_name:first,last_name:last,group_name:group})});const d=await r.json();if(!r.ok||!d.token)throw new Error(d.error||d.message||'Не вдалося увійти. Перевір дані та назву групи.');sessionStorage.setItem('of3_student_token',d.token);sessionStorage.setItem('of3_student_info',JSON.stringify({first_name:first,last_name:last,group_name:group,student_id:d.student_id}));student={first_name:first,last_name:last,group_name:group};showBadge();}catch(e){err.textContent=e.message||'Помилка з’єднання із сервером.';}finally{busy=false;btn.disabled=false;btn.textContent='Увійти до зошита';}}
