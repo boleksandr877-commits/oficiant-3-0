@@ -155,7 +155,7 @@ function showBadge(){
   badge.style.display='block';
   shade.style.display='none';
 }
-'+student.group_name;badge.style.display='block';shade.style.display='none';}
+
  async function login(){if(busy)return;const last=document.getElementById('of3Last').value.trim(),first=document.getElementById('of3First').value.trim(),group=document.getElementById('of3Group').value.trim(),err=document.getElementById('of3AuthError'),btn=document.getElementById('of3LoginBtn');err.textContent='';if(!last||!first||!group){err.textContent='Заповни прізвище, ім’я та групу.';return}if(!authReady()){err.textContent='Спочатку встав Publishable key у налаштування файлу зошита.';return}busy=true;btn.disabled=true;btn.textContent='Перевіряємо…';try{const r=await fetch(SUPABASE_URL+'/functions/v1/student-login',{method:'POST',headers,body:JSON.stringify({first_name:first,last_name:last,group_name:group})});const d=await r.json();if(!r.ok||!d.token)throw new Error(d.error||d.message||'Не вдалося увійти. Перевір дані та назву групи.');sessionStorage.setItem('of3_student_token',d.token);sessionStorage.setItem('of3_student_info',JSON.stringify({first_name:first,last_name:last,group_name:group,student_id:d.student_id}));student={first_name:first,last_name:last,group_name:group};showBadge();}catch(e){err.textContent=e.message||'Помилка з’єднання із сервером.';}finally{busy=false;btn.disabled=false;btn.textContent='Увійти до зошита';}}
  document.getElementById('of3LoginBtn').addEventListener('click',login);
  ['of3Last','of3First','of3Group'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')login()}));
