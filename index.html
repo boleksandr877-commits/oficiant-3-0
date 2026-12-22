@@ -93,7 +93,10 @@ showHome();
 #of3AuthCard{width:min(440px,100%);background:#f7efdf;border:2px solid #c69b50;border-radius:18px;padding:26px;box-shadow:0 20px 70px #16070b;color:#3b2524}
 #of3AuthCard h2{margin:0 0 8px;color:#511824}#of3AuthCard p{line-height:1.45}#of3AuthCard label{display:block;font-weight:700;margin:12px 0 5px}#of3AuthCard input{width:100%;padding:12px;border:1px solid #c9ad83;border-radius:9px;font-size:16px;background:white}#of3AuthCard button{margin-top:16px;width:100%;padding:13px;border:0;border-radius:9px;background:#511824;color:#fff;font-weight:700;font-size:16px;cursor:pointer}#of3AuthError{color:#a32336;min-height:20px;margin-top:10px}#of3StudentBadge{position:fixed;right:14px;bottom:14px;z-index:1000;background:#511824;color:#fff;border:1px solid #c69b50;border-radius:12px;padding:9px 13px;font:13px Arial,sans-serif;display:none}
 </style>
-<div id="of3AuthShade"><div id="of3AuthCard"><h2>ОФІЦІАНТ 3.0</h2><p>Увійди, щоб проходити теми та зберігати результати навчання.</p><label for="of3Last">Прізвище</label><input id="of3Last" autocomplete="family-name" placeholder="Введи прізвище"><label for="of3First">Ім’я</label><input id="of3First" autocomplete="given-name" placeholder="Введи ім’я"><label for="of3Group">Група</label><input id="of3Group" placeholder="Наприклад, ККО-1-24"><button id="of3LoginBtn" type="button">Увійти до зошита</button><div id="of3AuthError"></div></div></div>
+<div id="of3AuthShade"><div id="of3AuthCard"><h2>ОФІЦІАНТ 3.0</h2><p>Увійди, щоб проходити теми та зберігати результати навчання.</p><label for="of3Last">Прізвище</label><input id="of3Last" autocomplete="family-name" placeholder="Введи прізвище"><label for="of3First">Ім’я</label><input id="of3First" autocomplete="given-name" placeholder="Введи ім’я"><label for="of3Group">Група</label>
+<select id="of3Group">
+  <option value="">Завантаження груп...</option>
+</select><button id="of3LoginBtn" type="button">Увійти до зошита</button><div id="of3AuthError"></div></div></div>
 <div id="of3StudentBadge"></div>
 <script>
 (()=>{
