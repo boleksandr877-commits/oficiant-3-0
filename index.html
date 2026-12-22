@@ -110,6 +110,38 @@ showHome();
   return SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_')
   && SUPABASE_PUBLISHABLE_KEY.length > 20;
 }
+async function loadGroups(){
+  const select = document.getElementById('of3Group');
+
+  try {
+    const response = await fetch(
+      SUPABASE_URL + '/rest/v1/groups?select=name&order=name.asc',
+      { headers: {
+        ...headers,
+        'Authorization': 'Bearer ' + SUPABASE_PUBLISHABLE_KEY
+      }}
+    );
+
+    if(!response.ok) throw new Error('Не вдалося завантажити групи');
+
+    const groups = await response.json();
+
+    select.innerHTML = '<option value="">Оберіть свою групу</option>';
+
+    groups.forEach(group => {
+      const option = document.createElement('option');
+      option.value = group.name;
+      option.textContent = group.name;
+      select.appendChild(option);
+    });
+
+  } catch(error) {
+    select.innerHTML = '<option value="">Помилка завантаження груп</option>';
+    console.error(error);
+  }
+}
+
+loadGroups();
  
 function showAuth(){
   shade.style.display='flex';
